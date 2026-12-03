@@ -1,0 +1,27 @@
+{
+  "name": "video-sfx-designer",
+  "version": "0.2.0",
+  "description": "Design sound effects around visual timing and motion.",
+  "author": {
+    "name": "Ankit Pandit"
+  },
+  "repository": "https://github.com/AnkitPandit120/video-sfx-designer",
+  "license": "MIT",
+  "keywords": [
+    "sound-design",
+    "video-editing",
+    "sfx"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Video SFX Designer",
+    "shortDescription": "Sound cues for video edits",
+    "longDescription": "Turn visual beats in a supplied clip, timed frames, or storyboard into a cue sheet and standalone SFX prompts. Audio files require a compatible generator in the host.",
+    "developerName": "Ankit Pandit",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": "Map the strongest visual beats in this clip into timecoded SFX cues and prompts.",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  }
+}
