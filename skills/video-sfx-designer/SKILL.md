@@ -28,4 +28,6 @@ Default to time relative to clip start. Use `MM:SS.mmm` only with measured timin
 
 If producing audio, name files by cue ID and use isolated WAV assets if supported. Preview them against the cut where possible; check sync, overlap, speech intelligibility, clipping, and actual duration. Distinguish generated stems from a mixed preview, and distinguish unverified sync from verified sync. Preserve the source and keep dialogue and music unchanged unless asked. If only prompts were delivered, do not imply audio was generated.
 
+If the user requests a machine-readable handoff, return a version-1 JSON cue sheet. The [format and vocabulary](../../docs/cue-sheet-format.md) are for use with the optional repository CLI. In a skill-only install where repository docs are absent, use the same fields as the cue sheet above, including placement and peak offset, and avoid claiming CLI validation.
+
 For a worked cue sheet and ready-to-copy example prompts, see [the original motion example](references/motion-demo.md).
