@@ -1,0 +1,20 @@
+{
+  "name": "ankitpandit120-tools",
+  "interface": {
+    "displayName": "Ankit Pandit Tools"
+  },
+  "plugins": [
+    {
+      "name": "video-sfx-designer",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
