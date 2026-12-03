@@ -79,6 +79,6 @@ docs/                      Install, troubleshooting and cue-sheet specification
 
 ## Verification and scope
 
-Twelve Python tests pass, covering cue rules, CLI round trips, packaging, and documentation links. The check script also runs the sample validation and export commands. GitHub Actions is configured for Linux, macOS and Windows. Interactive Windows GUI and end-to-end plugin installs are not yet verified. For bugs, share a minimal cue-sheet fixture and what you expected; do not attach private footage.
+Twelve Python tests pass, covering cue rules, CLI round trips, packaging, and documentation links. The check script also runs the sample validation and export commands. GitHub Actions is configured for Linux, macOS and Windows. The [Windows smoke job](https://github.com/AnkitPandit120/video-sfx-designer/actions/workflows/windows-smoke.yml) opened WinForms, exercised validation, and checked CSV, TSV, and JSON exports. Manual file dialogs and end-to-end plugin installs are not verified. For bugs, share a minimal cue-sheet fixture and what you expected; do not attach private footage.
 
 [MIT License](LICENSE)
