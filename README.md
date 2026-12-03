@@ -1,36 +1,67 @@
 # Video SFX Designer
 
-**Make the motion audible.** Turn a video edit into a timestamped sound-effects cue sheet, with prompts you can paste into an audio generator. Give it a motion graphic, product demo, UI animation, or short-form edit and ask what should make a sound, when, and why.
+**Make the motion audible.** Give an agent your video edit and get a timestamped sound-effects cue sheet: what sound to use, where its main transient should land, and a standalone prompt you can paste into an SFX generator.
 
-| Visual beat | Good starting point | Where to sync it |
+[Quick start](#quick-start) · [Example cues](skills/video-sfx-designer/references/motion-demo.md) · [Installation](docs/install.md) · [Cue sheet format](docs/cue-sheet-format.md)
+
+| Visual beat | Suggested sound | What to sync |
 | --- | --- | --- |
-| Fast lateral move | Light directional sweep | Peak at the end of the move |
-| Shapes locking together | Short rise into a dry snap | Snap on the lock frame |
-| A UI chip being selected | Soft tactile click | Transient on the selection frame |
-| A held shot after a reveal | Leave it quiet | Let the reveal breathe |
+| Dots converge | Airy directional sweep | Crest as the dots meet |
+| Bars lock into place | Tight synth rise and dry snap | Snap on the lock frame |
+| Selection chip lands | Light tactile click | Click at contact |
+| Low-motion hold | Intentional silence | Let the reveal breathe |
 
-[Open the skill](skills/video-sfx-designer/SKILL.md) · [See the worked cue sheet and prompts](skills/video-sfx-designer/references/motion-demo.md)
-
-## Install
-
-Use an agent that supports the Agent Skills format and can inspect your input:
+## Quick start
 
 ```sh
 npx skills add AnkitPandit120/video-sfx-designer --skill video-sfx-designer
 ```
 
-Or copy the entire `skills/video-sfx-designer` folder (including `references`) to the skills location documented by your agent. The skill itself has no dependencies or API keys.
+Attach a clip to a supported agent and ask:
 
-## Try it
+> Use Video SFX Designer to map the strongest visual beats in this cut. Give me cue timecodes, what each sound syncs to, and one copyable prompt per cue. Keep the voice-over clear and leave quiet holds alone.
 
-Attach a video and say:
+For audio: “If an SFX generator is available, render isolated WAVs for the hero cues. Keep my source audio unchanged.”
 
-> Use video-sfx-designer to map the strongest visual beats in this cut. Give me timecodes, the event each sound should sync to, and one copyable SFX prompt per cue. Keep it subtle and leave the voice-over clear.
+## Choose the entry point
 
-For audio, add: “If an SFX generator is available, generate isolated WAVs for the three hero cues. Keep my source audio unchanged.”
+| Entry point | What it gives you | Requirements |
+| --- | --- | --- |
+| Portable Agent Skill | A motion-led cue sheet and prompts; optional audio when the agent has an SFX generator | A compatible agent; clip, timed frames, or storyboard |
+| Codex or Claude Code plugin | Marketplace manifests and the same portable skill; no duplicate prompt logic | A compatible client; see [install guide](docs/install.md) |
+| Python CLI | Validate cue timing, then export CSV, TSV, or JSON locally | Python 3.10+, no libraries or account |
+| Windows desktop helper | Native WinForms file picker, validation and export; no command typing after launch | Windows PowerShell 5.1 and Python 3.10+; source launcher, not a signed installer |
 
-- **Video and audio available:** the skill can account for the original mix.
-- **Only frames or a storyboard:** the plan is possible, but timing and audio claims are limited to what the input supports.
-- **No SFX generator connected:** use the prompts in your preferred tool. Installing the skill does not add a video model, an SFX generator, or a video editor.
+The skill does not install a video model, audio generator, or video editor. If a host only sees screenshots, cues are untimed or estimated. No private video is uploaded by the CLI or Windows helper. Cloud directory publication is separate from installing the GitHub plugins.
 
-The sample is an original, fictional fixture. No third-party video or audio is bundled.
+## Try a real cue-sheet workflow
+
+From a clone on macOS or Linux:
+
+```sh
+python3 scripts/check.py
+PYTHONPATH=src python3 -m video_sfx_designer export examples/motion-demo.json --format csv --output cues.csv
+```
+
+On Windows PowerShell, run:
+
+```powershell
+powershell.exe -NoProfile -STA -File .\windows\VideoSfxDesigner.ps1
+```
+
+Open `examples/motion-demo.json` in the helper, validate it, then export to a new file. See [the original fixture](examples/motion-demo.json) and [three worked prompts](skills/video-sfx-designer/references/motion-demo.md). The fixture is original and synthetic; no third-party video or audio is bundled.
+
+## Repository map
+
+- [skills/](skills/) — canonical instructions, agent UI metadata, and a worked example.
+- [src/](src/) — standard-library Python validator and exporter.
+- [windows/](windows/) — native desktop helper source.
+- [scripts/](scripts/) and [tests/](tests/) — test runner and timing/validation regressions.
+- [examples/](examples/) and [docs/](docs/) — sample output, compatibility notes, installation, and cue format.
+- [plugin.json](plugin.json), [.codex-plugin/](.codex-plugin/), and [.claude-plugin/](.claude-plugin/) — plugin metadata. The Codex marketplace entry lives under [.agents/plugins/](.agents/plugins/).
+
+## Verification and scope
+
+The Python cue validation tests and CLI entry points were exercised locally. GitHub Actions is configured for Linux, macOS and Windows. Interactive Windows GUI and end-to-end plugin installs are not yet verified. For bugs, share a minimal cue-sheet fixture and what you expected; do not attach private footage.
+
+[MIT License](LICENSE)
