@@ -16,3 +16,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python scripts/check.py
+      - name: Parse Windows desktop helper
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $content = Get-Content -Raw -LiteralPath windows/VideoSfxDesigner.ps1
+          [void][scriptblock]::Create($content)
