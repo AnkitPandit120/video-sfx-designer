@@ -1,6 +1,6 @@
 #requires -Version 5.1
 [CmdletBinding()]
-param()
+param([switch]$SmokeTest)
 $ErrorActionPreference = 'Stop'
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'Use the Python CLI on non-Windows systems.' }
 if ([Threading.Thread]::CurrentThread.GetApartmentState() -ne 'STA') { throw 'Launch PowerShell with -STA.' }
@@ -104,4 +104,44 @@ $save.Add_Click({
         } finally { $dialog.Dispose() }
     } catch { $status.Text = $_.Exception.Message }
 })
+$script:smokeFailure = $null
+$script:smokeRan = $false
+if ($SmokeTest) {
+    $form.Add_Shown({
+        $script:smokeRan = $true
+        $directory = Join-Path ([IO.Path]::GetTempPath()) ('video-sfx-smoke-' + [Guid]::NewGuid().ToString('N'))
+        try {
+            if (-not $form.IsHandleCreated) { throw 'WinForms window handle was not created.' }
+            if ($form.Controls.Count -lt 7) { throw 'Expected desktop controls are missing.' }
+            [void][IO.Directory]::CreateDirectory($directory)
+            $example = Join-Path (Split-Path -Parent $PSScriptRoot) 'examples/motion-demo.json'
+            $pathBox.Text = $example
+            $check.PerformClick()
+            if ($status.Text -notmatch 'Valid cue sheet \(3 cues\)') { throw ('Validate button failed: ' + $status.Text) }
+
+            $bad = Join-Path $directory 'invalid.json'
+            [IO.File]::WriteAllText($bad, '{"schema_version":1,"cues":[]}')
+            $pathBox.Text = $bad
+            $check.PerformClick()
+            if ($status.Text -notmatch 'source_mode') { throw ('Expected a validation error in the desktop status box: ' + $status.Text) }
+
+            foreach ($kind in @('csv','tsv','json')) {
+                $destination = Join-Path $directory ('sample.' + $kind)
+                Invoke-CueCli @('export', $example, '--format', $kind, '--output', $destination) | Out-Null
+                if (-not (Test-Path -LiteralPath $destination -PathType Leaf)) { throw ('No ' + $kind + ' export file.') }
+                $value = [IO.File]::ReadAllText($destination)
+                if ($value -notmatch 'S01' -or $value -notmatch 'S03') { throw ('Missing cues in ' + $kind + ' export.') }
+            }
+        } catch { $script:smokeFailure = $_.Exception.Message }
+        finally {
+            if (Test-Path -LiteralPath $directory) { [IO.Directory]::Delete($directory, $true) }
+            $form.Close()
+        }
+    })
+}
 try { [void]$form.ShowDialog() } finally { $form.Dispose() }
+if ($SmokeTest) {
+    if ($script:smokeFailure) { throw $script:smokeFailure }
+    if (-not $script:smokeRan) { throw 'Windows smoke test did not reach the form.' }
+    Write-Output 'Windows WinForms smoke passed: form opened, Validate button worked, CSV/TSV/JSON exports checked.'
+}
