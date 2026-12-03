@@ -1,0 +1,25 @@
+name: Windows desktop smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'windows/**'
+      - 'src/**'
+      - 'examples/motion-demo.json'
+      - '.github/workflows/windows-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  windows-launcher:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Launch WinForms and exercise validation and export
+        shell: powershell
+        run: |
+          powershell.exe -NoProfile -STA -File .\windows\VideoSfxDesigner.ps1 -SmokeTest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
