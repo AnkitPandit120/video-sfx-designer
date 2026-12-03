@@ -1,0 +1,13 @@
+{
+  "name": "ankitpandit120-tools",
+  "owner": {
+    "name": "AnkitPandit120"
+  },
+  "description": "Creative tools for agent workflows.",
+  "plugins": [
+    {
+      "name": "video-sfx-designer",
+      "source": "./"
+    }
+  ]
+}
