@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video SFX Designer"
+  short_description: "Turn visual beats into timed sound cues"
+  default_prompt: "Use $video-sfx-designer to map this clip into timestamped SFX cues and generator-ready prompts."
