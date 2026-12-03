@@ -53,6 +53,21 @@ Open `examples/motion-demo.json` in the helper, validate it, then export to a ne
 
 ## Repository map
 
+```text
+skills/video-sfx-designer/  Agent instructions, UI metadata and worked example
+src/video_sfx_designer/     Offline cue-sheet validator and exporter
+scripts/                   Repeatable development checks
+tests/                     Cue, CLI and packaging regressions
+windows/                   Native Windows PowerShell / WinForms helper
+examples/                  Original sample cue sheet
+docs/                      Install, troubleshooting and cue-sheet specification
+.codex-plugin/             Codex plugin metadata
+.claude-plugin/            Claude Code plugin and marketplace metadata
+.agents/plugins/           Codex marketplace entry
+.github/workflows/         Platform matrix and Windows syntax check
+```
+
+
 - [skills/](skills/) — canonical instructions, agent UI metadata, and a worked example.
 - [src/](src/) — standard-library Python validator and exporter.
 - [windows/](windows/) — native desktop helper source.
@@ -60,8 +75,10 @@ Open `examples/motion-demo.json` in the helper, validate it, then export to a ne
 - [examples/](examples/) and [docs/](docs/) — sample output, compatibility notes, installation, and cue format.
 - [plugin.json](plugin.json), [.codex-plugin/](.codex-plugin/), and [.claude-plugin/](.claude-plugin/) — plugin metadata. The Codex marketplace entry lives under [.agents/plugins/](.agents/plugins/).
 
+[Troubleshooting](docs/troubleshooting.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
 ## Verification and scope
 
-The Python cue validation tests and CLI entry points were exercised locally. GitHub Actions is configured for Linux, macOS and Windows. Interactive Windows GUI and end-to-end plugin installs are not yet verified. For bugs, share a minimal cue-sheet fixture and what you expected; do not attach private footage.
+Twelve Python tests pass, covering cue rules, CLI round trips, packaging, and documentation links. The check script also runs the sample validation and export commands. GitHub Actions is configured for Linux, macOS and Windows. Interactive Windows GUI and end-to-end plugin installs are not yet verified. For bugs, share a minimal cue-sheet fixture and what you expected; do not attach private footage.
 
 [MIT License](LICENSE)
