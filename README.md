@@ -17,6 +17,8 @@
 npx skills add AnkitPandit120/video-sfx-designer --skill video-sfx-designer
 ```
 
+You can also [preview the skill on Skills.sh](https://www.skills.sh/ankitpandit120/video-sfx-designer/video-sfx-designer) before installing.
+
 Attach a clip to a supported agent and ask:
 
 > Use Video SFX Designer to map the strongest visual beats in this cut. Give me cue timecodes, what each sound syncs to, and one copyable prompt per cue. Keep the voice-over clear and leave quiet holds alone.
